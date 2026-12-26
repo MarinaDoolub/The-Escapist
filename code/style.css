@@ -1,0 +1,646 @@
+@font-face {
+    font-family: "Pixel";
+    src: url("assets/PressStart2P-Regular.ttf") format("truetype");
+}
+
+/* Shared colors for the pixel-art theme. */
+:root {
+    --deep: #0e2a4d;
+    --foam: #e6f4f7;
+    --gold: #ffd36a;
+    --ink: #14121a;
+    --panel: #12233a;
+    --shadow: rgba(0, 0, 0, 0.45);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Pixel", "Courier New", Courier, monospace;
+}
+
+/* Base page layout and shared background image. */
+html {
+    scroll-behavior: smooth;
+    background-color: var(--deep);
+    height: 100%;
+}
+
+body {
+    min-height: 100%;
+    color: var(--foam);
+    font-size: 18px;
+    line-height: 1.9;
+    padding: 130px 20px 90px; /* top: header, bottom: footer */
+}
+
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    image-rendering: pixelated;
+}
+
+/* Welcome-page layout and start link. */
+.start-page { 
+    min-height: 100vh;
+    padding: 24px;
+    display: flex; 
+    flex-direction: column; 
+    background-color: var(--deep); 
+    background-image: radial-gradient(circle at center, #1c4265 0%, var(--deep) 70%);
+}
+
+.start-page .header {
+    position: static;
+    width: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.start-main { 
+    flex: 1; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    width: 100%; }
+
+/* Welcome panel */ 
+.start-page .game-intro {
+     width: 750px; 
+     max-width: 95%; 
+     margin: 20px auto; 
+     padding: 65px 50px; 
+     text-align: center; 
+     background-color: var(--panel); 
+     background-image: linear-gradient( rgba(255, 255, 255, 0.06), 
+     transparent 60% ); 
+     box-shadow: inset 0 0 0 4px var(--ink),
+                 -6px 0 0 0 var(--gold), 
+                 6px 0 0 0 var(--gold), 
+                 0 -6px 0 0 var(--gold), 
+                 0 6px 0 0 var(--gold), 
+                 12px 16px 0 0 var(--shadow);
+} 
+
+/* Welcome message */ 
+.start-page .intro-text { 
+    color: var(--foam); 
+    font-size: 15px;
+    line-height: 2.4; 
+    letter-spacing: 1px; 
+    max-width: 600px; 
+    margin: 0 auto 45px; 
+    text-shadow: 2px 2px 0 #050d18; 
+}
+/* Start Playing */ 
+.start-page #StartGame { 
+    display: inline-block; 
+    width: 100%; max-width: 
+    400px; padding: 22px 20px; 
+    margin: 10px auto 0; 
+    color: var(--ink); 
+    background-color: var(--gold); 
+    text-decoration: none;
+    font-family: "Pixel", "Courier New", Courier, monospace;
+    font-size: 16px; 
+    line-height: 2; 
+    letter-spacing: 2px;
+    text-transform: uppercase; 
+    text-align: center; 
+    cursor: pointer; 
+    box-shadow: -4px 0 0 0 var(--gold), 
+                4px 0 0 0 var(--gold),
+                0 -4px 0 0 var(--gold), 
+                0 4px 0 0 var(--gold), 
+                8px 12px 0 0 var(--shadow); 
+    animation: start-blink 1.2s steps(2, start) infinite;
+    transition: transform 0.2s ease, color 0.2s ease;
+} 
+
+@keyframes start-blink {
+    to { background-color: var(--foam); }
+}
+
+ /* Hover effect */ 
+ .start-page #StartGame:hover { 
+    color: var(--ink); 
+    background-color: var(--foam); 
+    transform: translate(4px, 4px); 
+    animation: none; 
+    box-shadow: -4px 0 0 0 var(--foam), 
+    4px 0 0 0 var(--foam), 
+    0 -4px 0 0 var(--foam), 
+    0 4px 0 0 var(--foam), 
+    4px 8px 0 0 var(--shadow);
+ } 
+
+/* Keyboard accessibility */
+ .start-page #StartGame:focus-visible { outline: 4px solid var(--foam); outline-offset: 8px; }
+
+/* Level map, door icons, and progress messages. */
+.map-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    image-rendering: pixelated;
+}
+#level-select {
+    position: relative;
+    width: 100%;
+    height: 600px;
+}
+#level1 {
+    position: absolute;
+    top: 350px;
+    left: 230px;
+}
+#level2 {
+    position: absolute;
+    top: 270px;
+    left: 550px;
+}
+#level3 {  
+    position: absolute;
+    top: 120px;
+    left: 780px;
+}
+#level4{
+    position: absolute;
+    top:10px;
+    left: 1080px;
+}
+
+.level-progress-status {
+    position: absolute;
+    top: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--foam);
+    text-align: center;
+}
+
+.level-complete-message {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 14px;
+    color: var(--foam);
+    background: var(--panel);
+    border: 3px solid var(--gold);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.level-complete-message a {
+    color: var(--gold);
+    margin-left: 8px;
+}
+
+.reset-levels-button {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    color: var(--foam);
+    background: var(--panel);
+    border: 3px solid var(--gold);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.level-icon {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.level-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.level-icon:disabled {
+    cursor: not-allowed;
+    filter: grayscale(1);
+    opacity: 0.65;
+}
+
+.level-icon:focus-visible,
+#reset-levels:focus-visible,
+#back-to-map:focus-visible {
+    outline: 4px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.map-prompt {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 14px;
+    color: var(--foam);
+    background: var(--panel);
+    border: 3px solid var(--gold);
+    text-align: center;
+    white-space: nowrap;
+}
+/* When the user hovers over a door */
+.level-icon:hover {
+    transform: scale(1.2);
+    filter: brightness(1.3);
+}
+
+/* When the user clicks and holds a door */
+.level-icon:active {
+    transform: scale(0.95);
+}
+
+/* Gameplay canvas and map navigation. */
+.game-page {
+    background-image: url("assets/island-map.png");
+    background-size: cover;
+}
+
+.game-page.is-playing {
+    height: 100vh;
+    min-height: 0;
+    padding: 110px 20px 60px;
+    overflow: hidden;
+    background-image: none;
+    background-color: #000;
+}
+
+.game-page.is-playing main {
+    width: 100vw;
+    height: 100%;
+    min-height: 0;
+    margin-left: calc(50% - 50vw);
+}
+
+#play-area {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#play-area[hidden] {
+    display: none;
+}
+
+#back-to-map {
+    display: block;
+    flex: none;
+    margin: 0 auto 12px;
+    padding: 10px 16px;
+    border: 3px solid var(--gold);
+    color: var(--foam);
+    background: var(--panel);
+    cursor: pointer;
+}
+/* ---------- Header / Nav ---------- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--panel);
+    border-bottom: 6px solid var(--gold);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    z-index: 1000;
+}
+
+.header h1 {
+    color: var(--gold);
+    font-size: 20px;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0 #050d18;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar li {
+    list-style: none;
+}
+
+.navbar a {
+    font-size: 15px;
+    color: var(--foam);
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 8px 14px;
+}
+
+.navbar a:hover,
+.navbar a:focus-visible {
+    color: var(--gold);
+    text-decoration: underline;
+    outline: none;
+}
+
+/* Shared panel styling used by content cards. */
+.login-container,
+.registration-container,
+.ranking-container {
+    background-color: var(--panel);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 45%);
+    box-shadow:
+        inset 0 0 0 4px var(--ink),
+        -6px 0 0 0 var(--gold), 6px 0 0 0 var(--gold),
+        0 -6px 0 0 var(--gold), 0 6px 0 0 var(--gold),
+        12px 16px 0 0 var(--shadow);
+}
+
+/* Homepage introduction and description. */
+.game-intro{
+    width: 560px;
+    max-width: 90%;
+    margin: 40px auto 0 4%;
+    padding: 60px 40px;
+    text-align: center;
+    background-color: var(--panel);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 45%);
+    box-shadow:
+        inset 0 0 0 4px var(--ink),
+        -6px 0 0 0 var(--gold), 6px 0 0 0 var(--gold),
+        0 -6px 0 0 var(--gold), 0 6px 0 0 var(--gold),
+        12px 16px 0 0 var(--shadow);
+}
+
+.game-intro h2 {
+    font-size: 44px;
+    line-height: 1.3;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-shadow: 4px 4px 0 #050d18;
+    margin-bottom: 20px;
+}
+
+.game-intro p {
+    font-size: 20px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-shadow: 4px 4px 0 #050d18;
+    margin-bottom: 40px;
+}
+
+/* Shared action buttons. */
+.button-box {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.login-button,
+.register-button {
+    display: block;
+    padding: 24px 20px;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--foam);
+    background-color: var(--panel);
+    cursor: pointer;
+    box-shadow:
+        -4px 0 0 0 var(--gold), 4px 0 0 0 var(--gold),
+        0 -4px 0 0 var(--gold), 0 4px 0 0 var(--gold),
+        8px 12px 0 0 var(--shadow);
+}
+
+.login-button:hover,
+.register-button:hover,
+.login-button:focus-visible,
+.register-button:focus-visible {
+    transform: translate(4px, 4px);
+    outline: none;
+    animation: none;
+    box-shadow:
+        -4px 0 0 0 var(--foam), 4px 0 0 0 var(--foam),
+        0 -4px 0 0 var(--foam), 0 4px 0 0 var(--foam),
+        4px 8px 0 0 var(--shadow);
+}
+
+/* ---------- Login & Registration containers ---------- */
+.login-container,
+.registration-container {
+    width: 640px;
+    max-width: 92%;
+    margin: 40px auto 0;
+    padding: 50px 45px;
+    text-align: center;
+}
+
+.login-container h2,
+.registration-container h2,
+.ranking-container h2 {
+    color: var(--gold);
+    font-size: 32px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 0 #050d18;
+    margin-bottom: 35px;
+}
+
+/* ---------- Forms ---------- */
+#login-form,
+#registration-form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+#login-form label,
+#registration-form label {
+    color: var(--gold);
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+#login-form input,
+#registration-form input {
+    width: 100%;
+    padding: 16px 14px;
+    margin-bottom: 26px;
+    background-color: var(--ink);
+    color: var(--foam);
+    border: 4px solid var(--gold);
+    font-family: "Pixel", "Courier New", Courier, monospace;
+    font-size: 16px;
+    outline: none;
+}
+
+#login-form input:focus,
+#registration-form input:focus {
+    border-color: var(--foam);
+    box-shadow: 4px 4px 0 0 var(--gold);
+}
+
+#mySubmit {
+    margin-top: 5px;
+    padding: 18px 20px;
+    background-color: var(--gold);
+    color: var(--ink);
+    border: none;
+    font-family: "Pixel", "Courier New", Courier, monospace;
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 6px 6px 0 0 #050d18;
+}
+
+#mySubmit:hover,
+#mySubmit:focus-visible {
+    transform: translate(4px, 4px);
+    outline: none;
+    box-shadow: 2px 2px 0 0 #050d18;
+}
+
+.login-container p {
+    margin-top: 30px;
+    color: var(--foam);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.login-container a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.login-container a:hover,
+.login-container a:focus-visible {
+    color: var(--foam);
+    text-decoration: underline;
+    outline: none;
+}
+
+/* ---------- Ranking page ---------- */
+.ranking-container {
+    width: 860px;
+    max-width: 92%;
+    margin: 40px auto 0;
+    padding: 50px 45px;
+    text-align: center;
+}
+
+.ranking-container table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.ranking-container {
+    overflow-x: auto;
+}
+
+.ranking-container th {
+    color: var(--gold);
+    font-size: 16px;
+    text-transform: uppercase;
+    padding: 14px 10px;
+    border-bottom: 4px solid var(--gold);
+}
+
+.ranking-container td {
+    font-size: 16px;
+    padding: 16px 10px;
+    background-color: var(--ink);
+}
+
+.ranking-container tbody tr:first-child td {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+/* ---------- Game screen ---------- */
+#game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+}
+
+#game-container canvas {
+    border: 6px solid var(--gold);
+    box-shadow: 0 0 0 6px var(--ink), 12px 16px 0 6px var(--shadow);
+    image-rendering: pixelated;
+    max-width: 100%;
+    height: auto;
+    margin: 0 !important;
+}
+
+/* ---------- Footer ---------- */
+
+.start-page footer { font-size: 10px; }
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--panel);
+    border-top: 6px solid var(--gold);
+    color: var(--foam);
+    text-align: center;
+    padding: 10px 0;
+    font-size: 13px;
+    z-index: 1000;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+    .game-intro h2 { font-size: 28px; }
+    .login-container h2,
+    .registration-container h2,
+    .ranking-container h2 { font-size: 22px; }
+    .login-button, .register-button { font-size: 15px; }
+    .ranking-container th,
+    .ranking-container td { font-size: 11px; }
+}

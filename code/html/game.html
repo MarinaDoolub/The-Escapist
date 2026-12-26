@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+     <!-- links for the pages -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Escapist</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="../js/require-login.js"></script>
+</head>
+
+<body class="game-page">
+    <!-- Site title and navigation links. -->
+    <header class="header">
+        <h1>The Escapist</h1>
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">Index</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="registration.html">Register</a></li>
+                <li><a href="game.html">Game</a></li>
+                <li><a href="rankings.html">Rankings</a></li>
+            </ul>
+        </nav>
+    </header>
+            
+
+    <!-- Level map, progress messages, and game canvas. -->
+    <main>
+        <section id="level-select" aria-label="Level selection">
+            <img src="../assets/island-map.png" alt="map-image" class="map-image">
+            <p class="map-prompt">Choose a level to play</p>
+            <p id="level-progress-status" class="level-progress-status" aria-live="polite"></p>
+            <p id="level-complete-message" class="level-complete-message" aria-live="polite" hidden>
+                <span id="level-complete-text"></span>
+                <a href="rankings.html">View rankings</a>
+            </p>
+            <button id="reset-levels" class="reset-levels-button" type="button">
+                Reset level progress
+            </button>
+            <button class="level-icon" id="level1" type="button" aria-label="Play Level 1">
+                <img src="../assets/level1-door.png" alt="">
+            </button>
+            <button class="level-icon" id="level2" type="button" aria-label="Play Level 2">
+                <img src="../assets/level2-door.png" alt="">
+            </button>
+            <button class="level-icon" id="level3" type="button" aria-label="Play Level 3">
+                <img src="../assets/level3-door.png" alt="">
+            </button>
+            <button class="level-icon" id="level4" type="button" aria-label="Play Level 4">
+                <img src="../assets/level4-door.png" alt="">
+            </button>
+        </section>
+
+        <!-- Game canvas section hidden until a level is selected. -->
+        <section id="play-area" aria-label="Game" hidden>
+            <button id="back-to-map" type="button">Back to map</button>
+            <div id="game-container" aria-label="Game canvas"></div>
+        </section>
+    </main>
+
+    <!-- footer-->
+    <footer>
+        <div class="bottom-bar">
+            <p>&copy; 2026 The Escapist. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Phaser engine and game startup module. -->
+    <script src="../js/phaser/phaser.js"></script>
+    <script type="module" src="../js/main.js"></script>
+</body>
+</html>
